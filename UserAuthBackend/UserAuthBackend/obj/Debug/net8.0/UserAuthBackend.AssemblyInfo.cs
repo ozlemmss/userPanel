@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("UserAuthBackend")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e6152565f2e0c4ac54b17a2d68a0f4959d3638e8")]
 [assembly: System.Reflection.AssemblyProductAttribute("UserAuthBackend")]
 [assembly: System.Reflection.AssemblyTitleAttribute("UserAuthBackend")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

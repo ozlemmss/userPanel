@@ -1,232 +1,272 @@
-<script setup>
-import { ref } from 'vue'
-import axios from 'axios'
-
-const isLoginScreen = ref(true)
-const isRegistrationSuccess = ref(false)
-const loginForm = ref({ email: '', password: '' })
-const registerForm = ref({ email: '', password: '' })
-const errorMessage = ref('')
-
-const API_URL = 'https://localhost:7095/api'
-
-const isValidEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
-
-const handleLogin = async () => {
-  errorMessage.value = ''
-  if (!isValidEmail(loginForm.value.email)) return errorMessage.value = "Invalid email format."
-  if (!loginForm.value.password) return errorMessage.value = "Password cannot be empty."
-  
-  alert("Login successful")
-}
-
-const handleRegister = async () => {
-  errorMessage.value = ''
-  if (!isValidEmail(registerForm.value.email)) return errorMessage.value = "Invalid email format."
-  if (!registerForm.value.password) return errorMessage.value = "Password cannot be empty."
-  
-  try {
-    const response = await axios.post(`${API_URL}/register`, {
-      email: registerForm.value.email,
-      password: registerForm.value.password
-    })
-    
-    registerForm.value.email = ''
-    registerForm.value.password = ''
-    isRegistrationSuccess.value = true;
-    
-  } catch (error) {
-    errorMessage.value = error.response?.data?.message || "An error occurred while connecting to the server."
-  }
-}
-
-const resetToLogin = () => {
-    isRegistrationSuccess.value = false;
-    isLoginScreen.value = true;
-    errorMessage.value = '';
-}
-</script>
-
 <template>
-  <div class="main-wrapper">
-    <div class="panel-container">
+  <div class="auth-container">
+    <div class="auth-card">
       
-      <div v-if="isRegistrationSuccess" class="success-screen">
-        <div class="success-icon">✔️</div>
-        <h2>Registration Successful!</h2>
-        <p>Your account has been created. Please click the verification link sent to your email address to activate your account.</p>
-        <button class="action-btn" @click="resetToLogin">Return to Login</button>
+      <div v-if="isLoginView">
+        <div class="header">
+          <h2>Hoş Geldiniz</h2>
+          <p>Devam etmek için lütfen giriş yapın.</p>
+        </div>
+
+        <div v-if="message" :class="['alert-box', isError ? 'error' : 'success']">
+          {{ message }}
+        </div>
+
+        <div class="form-group">
+          <label>Kullanıcı Adı</label>
+          <input type="text" v-model="username" placeholder="Kullanıcı adınızı girin" />
+        </div>
+
+        <div class="form-group">
+          <label>Şifre <a href="#" class="forgot-password">Şifremi Unuttum?</a></label>
+          <input type="password" v-model="password" placeholder="Şifrenizi girin" />
+        </div>
+
+        <div class="checkbox-group">
+          <input type="checkbox" id="rememberMe" />
+          <label for="rememberMe">Beni hatırla</label>
+        </div>
+
+        <div class="toggle-link">
+          Hesabınız yok mu? <a href="#" @click.prevent="switchView(false)">Üye Ol</a>
+        </div>
+
+        <button class="submit-btn" @click="handleLogin">Giriş Yap →</button>
       </div>
 
       <div v-else>
-        <div class="tab-buttons">
-          <button :class="{ active: isLoginScreen }" @click="isLoginScreen = true; errorMessage = ''">Login</button>
-          <button :class="{ active: !isLoginScreen }" @click="isLoginScreen = false; errorMessage = ''">New User</button>
+        <div class="header">
+          <h2>Kayıt Ol</h2>
+          <p>Hesabınızı oluşturmak için bilgilerinizi girin.</p>
         </div>
 
-        <div v-if="errorMessage" class="error-box">{{ errorMessage }}</div>
-
-        <div class="form-box">
-          <h2>{{ isLoginScreen ? 'User Login' : 'Create New Account' }}</h2>
-          
-          <div v-if="isLoginScreen">
-            <div class="input-group">
-              <label>Email</label>
-              <input type="email" v-model="loginForm.email" placeholder=" " />
-            </div>
-            <div class="input-group">
-              <label>Password</label>
-              <input type="password" v-model="loginForm.password" placeholder=" " />
-            </div>
-          </div>
-
-          <div v-else>
-            <div class="input-group">
-              <label>Email</label>
-              <input type="email" v-model="registerForm.email" placeholder=" " />
-            </div>
-            <div class="input-group">
-              <label>Password</label>
-              <input type="password" v-model="registerForm.password" placeholder=" " />
-            </div>
-          </div>
-          
-          <button class="action-btn" @click="isLoginScreen ? handleLogin() : handleRegister()">
-            {{ isLoginScreen ? 'Login' : 'Register' }}
-          </button>
+        <div v-if="message" :class="['alert-box', isError ? 'error' : 'success']">
+          {{ message }}
         </div>
+
+        <div v-if="activationHash" class="hash-box">
+          <p>Aktifleştirme Kodunuz:</p>
+          <code>{{ activationHash }}</code>
+          <span class="copy-hint">(Kod panoya kopyalandı.)</span>
+        </div>
+
+        <div class="form-group">
+          <label>Kullanıcı Adı</label>
+          <input type="text" v-model="username" placeholder="Kullanıcı adınızı girin" />
+        </div>
+
+        <div class="form-group">
+          <label>Şifre</label>
+          <input type="password" v-model="password" placeholder="Şifrenizi girin" />
+        </div>
+
+        <div class="toggle-link right-align">
+          <a href="#" @click.prevent="switchView(true)">Giriş Yap</a>
+        </div>
+
+        <button class="submit-btn" @click="handleRegister">Kayıt Ol</button>
       </div>
 
     </div>
   </div>
 </template>
 
+<script>
+export default {
+  data() {
+    return {
+      isLoginView: true,
+      username: '',
+      password: '',
+      message: '', 
+      isError: false, 
+      activationHash: '', 
+      apiUrl: 'https://localhost:7095/api/auth' 
+    };
+  },
+  methods: {
+    switchView(isLogin) {
+      this.isLoginView = isLogin;
+      this.message = '';
+      this.activationHash = '';
+      this.isError = false;
+    },
+
+    async handleRegister() {
+      this.message = '';
+      this.activationHash = '';
+
+      if (!this.username || !this.password) {
+        this.showMessage("Lütfen kullanıcı adı ve şifre girin.", true);
+        return;
+      }
+
+      try {
+        const response = await fetch(`${this.apiUrl}/register`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: this.username, password: this.password })
+        });
+        
+        const data = await response.json();
+        
+        if (response.ok) {
+          this.showMessage("Kayıt başarılı. Lütfen hesabınızı aktifleştirin.", false);
+          this.activationHash = data.activationHash;
+          
+          // Kodu kopyala
+          navigator.clipboard.writeText(data.activationHash).catch(() => {});
+          this.password = ''; 
+        } else {
+          this.showMessage(data.message || "Kayıt olurken bir hata oluştu.", true);
+        }
+      } catch (error) {
+        this.showMessage("Sunucuya bağlanılamadı.", true);
+      }
+    },
+
+    async handleLogin() {
+      this.message = '';
+
+      if (!this.username || !this.password) {
+        this.showMessage("Lütfen kullanıcı adı ve şifre girin.", true);
+        return;
+      }
+
+      try {
+        const response = await fetch(`${this.apiUrl}/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: this.username, password: this.password })
+        });
+        
+        const data = await response.json();
+
+        if (response.ok) {
+          this.showMessage("Giriş Başarılı.", false);
+          localStorage.setItem("jwtToken", data.token);
+          
+          console.log("JWT Token:", data.token);
+        } else {
+          this.showMessage(data.message || "Giriş başarısız.", true);
+        }
+      } catch (error) {
+        this.showMessage("Sunucuya bağlanılamadı.", true);
+      }
+    },
+
+    showMessage(text, isError) {
+      this.message = text;
+      this.isError = isError;
+    }
+  }
+};
+</script>
+
 <style scoped>
-.main-wrapper { 
-  display: flex; 
-  justify-content: center; 
-  align-items: center; 
-  min-height: 100vh; 
-  background: linear-gradient(135deg, #0d3b66 0%, #1e5a8c 100%); 
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #f8f9fa;
+  font-family: Arial, sans-serif;
 }
-
-.panel-container { 
-  width: 100%; 
-  max-width: 400px; 
-  background: #ffffff; 
-  border-radius: 16px; 
-  box-shadow: 0 15px 35px rgba(0,0,0,0.2); 
-  padding: 35px 30px; 
+.auth-card {
+  background: white;
+  padding: 40px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  width: 100%;
+  max-width: 400px;
 }
-
-.tab-buttons { 
-  display: flex; 
-  margin-bottom: 25px; 
-  border-radius: 30px; 
-  background: #f0f4f8; 
-  padding: 4px; 
-}
-.tab-buttons button { 
-  flex: 1; 
-  padding: 10px; 
-  border: none; 
-  background: transparent; 
-  color: #64748b; 
-  font-weight: 600; 
-  border-radius: 26px; 
-  cursor: pointer; 
-  transition: all 0.3s ease; 
-}
-.tab-buttons button.active { 
-  background: #ffffff; 
-  color: #0d3b66; 
-  box-shadow: 0 2px 8px rgba(0,0,0,0.05); 
-}
-
-.error-box { 
-  background: #fee2e2; 
-  color: #dc2626; 
-  padding: 10px; 
-  border-radius: 8px; 
-  margin-bottom: 15px; 
-  text-align: center; 
-  font-size: 0.9rem; 
-  font-weight: 600; 
-}
-
-.form-box h2 { 
-  text-align: center; 
-  color: #0d3b66; 
-  margin-bottom: 25px; 
-  font-size: 1.4rem; 
-  font-weight: 700; 
-}
-.input-group { 
-  margin-bottom: 20px; 
-}
-.input-group label { 
-  display: block; 
-  margin-bottom: 8px; 
-  font-weight: 600; 
-  color: #334155; 
-  font-size: 0.85rem; 
-}
-.input-group input { 
-  width: 100%; 
-  padding: 12px 15px; 
-  border: 1px solid #cbd5e1; 
-  border-radius: 8px; 
-  box-sizing: border-box; 
-  font-size: 0.95rem; 
-  transition: all 0.2s; 
-  background: #f8fafc; 
-}
-.input-group input:focus { 
-  outline: none; 
-  border-color: #17a2b8; 
-  background: #ffffff; 
-  box-shadow: 0 0 0 3px rgba(23, 162, 184, 0.1); 
-}
-
-.action-btn { 
-  width: 100%; 
-  padding: 14px; 
-  border: none; 
-  border-radius: 30px; 
-  background: #17a2b8; 
-  color: white; 
-  font-weight: bold; 
-  font-size: 1rem; 
-  cursor: pointer; 
-  margin-top: 10px; 
-  transition: transform 0.1s, background 0.2s; 
-}
-.action-btn:active { 
-  transform: scale(0.98); 
-}
-.action-btn:hover { 
-  background: #138496; 
-}
-
-.success-screen {
+.header {
   text-align: center;
-  padding: 20px 10px;
+  margin-bottom: 20px;
 }
-.success-icon {
-  font-size: 4rem;
+.header h2 { margin: 0 0 10px; color: #333; }
+.header p { margin: 0; color: #777; font-size: 14px; }
+
+.alert-box {
+  padding: 12px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: bold;
+}
+.alert-box.error {
+  background-color: #fee2e2;
+  color: #dc2626;
+  border: 1px solid #f87171;
+}
+.alert-box.success {
+  background-color: #dcfce7;
+  color: #16a34a;
+  border: 1px solid #4ade80;
+}
+
+.hash-box {
+  background-color: #f1f5f9;
+  border-left: 4px solid #3b82f6;
+  padding: 12px;
+  margin-bottom: 20px;
+  border-radius: 0 4px 4px 0;
+}
+.hash-box p { margin: 0 0 5px 0; font-size: 13px; font-weight: bold; color: #333; }
+.hash-box code { display: block; word-break: break-all; font-family: monospace; color: #2563eb; font-size: 12px; margin-bottom: 5px;}
+.hash-box .copy-hint { font-size: 11px; color: #64748b; }
+
+.form-group {
   margin-bottom: 15px;
-  color: #10b981;
 }
-.success-screen h2 {
-  color: #0d3b66;
-  margin-bottom: 15px;
-  font-weight: 700;
+.form-group label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 5px;
+  font-size: 14px;
+  font-weight: bold;
 }
-.success-screen p {
-  color: #64748b;
-  line-height: 1.5;
-  margin-bottom: 25px;
-  font-size: 0.95rem;
+.form-group input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
 }
+.forgot-password {
+  color: #3b82f6;
+  text-decoration: none;
+  font-weight: normal;
+}
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+.checkbox-group input { margin-right: 8px; }
+.toggle-link {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+.toggle-link.right-align { text-align: right; }
+.toggle-link a {
+  color: #3b82f6;
+  text-decoration: none;
+  font-weight: bold;
+}
+.submit-btn {
+  width: 100%;
+  padding: 12px;
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+.submit-btn:hover { background-color: #1d4ed8; }
 </style>

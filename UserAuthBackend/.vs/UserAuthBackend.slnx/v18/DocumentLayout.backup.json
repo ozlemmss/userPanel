@@ -3,16 +3,28 @@
   "WorkspaceRootPath": "C:\\Users\\\u00D6zlem\\OneDrive\\Desktop\\UserAuthTask\\UserAuthBackend\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{DCCD48D1-28E8-4768-A357-37D36B731ACC}|UserAuthBackend\\UserAuthBackend.csproj|c:\\users\\\u00F6zlem\\onedrive\\desktop\\userauthtask\\userauthbackend\\userauthbackend\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DCCD48D1-28E8-4768-A357-37D36B731ACC}|UserAuthBackend\\UserAuthBackend.csproj|solutionrelative:userauthbackend\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{81614BC0-27FE-276E-0B51-A635205F4CB6}|UserAuthBackend\\UserAuthBackend.csproj|c:\\users\\\u00F6zlem\\onedrive\\desktop\\userauthtask\\userauthbackend\\userauthbackend\\repositories\\userrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{81614BC0-27FE-276E-0B51-A635205F4CB6}|UserAuthBackend\\UserAuthBackend.csproj|solutionrelative:userauthbackend\\repositories\\userrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{DCCD48D1-28E8-4768-A357-37D36B731ACC}|UserAuthBackend\\UserAuthBackend.csproj|c:\\users\\\u00F6zlem\\onedrive\\desktop\\userauthtask\\userauthbackend\\userauthbackend\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{DCCD48D1-28E8-4768-A357-37D36B731ACC}|UserAuthBackend\\UserAuthBackend.csproj|solutionrelative:userauthbackend\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+      "AbsoluteMoniker": "D:0:0:{81614BC0-27FE-276E-0B51-A635205F4CB6}|UserAuthBackend\\UserAuthBackend.csproj|c:\\users\\\u00F6zlem\\onedrive\\desktop\\userauthtask\\userauthbackend\\userauthbackend\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{81614BC0-27FE-276E-0B51-A635205F4CB6}|UserAuthBackend\\UserAuthBackend.csproj|solutionrelative:userauthbackend\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{DCCD48D1-28E8-4768-A357-37D36B731ACC}|UserAuthBackend\\UserAuthBackend.csproj|c:\\users\\\u00F6zlem\\onedrive\\desktop\\userauthtask\\userauthbackend\\userauthbackend\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{DCCD48D1-28E8-4768-A357-37D36B731ACC}|UserAuthBackend\\UserAuthBackend.csproj|solutionrelative:userauthbackend\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+      "AbsoluteMoniker": "D:0:0:{81614BC0-27FE-276E-0B51-A635205F4CB6}|UserAuthBackend\\UserAuthBackend.csproj|c:\\users\\\u00F6zlem\\onedrive\\desktop\\userauthtask\\userauthbackend\\userauthbackend\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{81614BC0-27FE-276E-0B51-A635205F4CB6}|UserAuthBackend\\UserAuthBackend.csproj|solutionrelative:userauthbackend\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{81614BC0-27FE-276E-0B51-A635205F4CB6}|UserAuthBackend\\UserAuthBackend.csproj|c:\\users\\\u00F6zlem\\onedrive\\desktop\\userauthtask\\userauthbackend\\userauthbackend\\models\\registerdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{81614BC0-27FE-276E-0B51-A635205F4CB6}|UserAuthBackend\\UserAuthBackend.csproj|solutionrelative:userauthbackend\\models\\registerdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{81614BC0-27FE-276E-0B51-A635205F4CB6}|UserAuthBackend\\UserAuthBackend.csproj|c:\\users\\\u00F6zlem\\onedrive\\desktop\\userauthtask\\userauthbackend\\userauthbackend\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{81614BC0-27FE-276E-0B51-A635205F4CB6}|UserAuthBackend\\UserAuthBackend.csproj|solutionrelative:userauthbackend\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{81614BC0-27FE-276E-0B51-A635205F4CB6}|UserAuthBackend\\UserAuthBackend.csproj|c:\\users\\\u00F6zlem\\onedrive\\desktop\\userauthtask\\userauthbackend\\userauthbackend\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{81614BC0-27FE-276E-0B51-A635205F4CB6}|UserAuthBackend\\UserAuthBackend.csproj|solutionrelative:userauthbackend\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     }
   ],
   "DocumentGroupContainers": [
@@ -27,6 +39,45 @@
             {
               "$type": "Document",
               "DocumentIndex": 2,
+              "Title": "AuthController.cs",
+              "DocumentMoniker": "C:\\Users\\\u00D6zlem\\OneDrive\\Desktop\\UserAuthTask\\UserAuthBackend\\UserAuthBackend\\Controllers\\AuthController.cs",
+              "RelativeDocumentMoniker": "UserAuthBackend\\Controllers\\AuthController.cs",
+              "ToolTip": "C:\\Users\\\u00D6zlem\\OneDrive\\Desktop\\UserAuthTask\\UserAuthBackend\\UserAuthBackend\\Controllers\\AuthController.cs",
+              "RelativeToolTip": "UserAuthBackend\\Controllers\\AuthController.cs",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAIwBUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-01T15:44:28.15Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "UserRepository.cs",
+              "DocumentMoniker": "C:\\Users\\\u00D6zlem\\OneDrive\\Desktop\\UserAuthTask\\UserAuthBackend\\UserAuthBackend\\Repositories\\UserRepository.cs",
+              "RelativeDocumentMoniker": "UserAuthBackend\\Repositories\\UserRepository.cs",
+              "ToolTip": "C:\\Users\\\u00D6zlem\\OneDrive\\Desktop\\UserAuthTask\\UserAuthBackend\\UserAuthBackend\\Repositories\\UserRepository.cs",
+              "RelativeToolTip": "UserAuthBackend\\Repositories\\UserRepository.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAA1wCcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-01T15:43:19.165Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "RegisterDto.cs",
+              "DocumentMoniker": "C:\\Users\\\u00D6zlem\\OneDrive\\Desktop\\UserAuthTask\\UserAuthBackend\\UserAuthBackend\\Models\\RegisterDto.cs",
+              "RelativeDocumentMoniker": "UserAuthBackend\\Models\\RegisterDto.cs",
+              "ToolTip": "C:\\Users\\\u00D6zlem\\OneDrive\\Desktop\\UserAuthTask\\UserAuthBackend\\UserAuthBackend\\Models\\RegisterDto.cs",
+              "RelativeToolTip": "UserAuthBackend\\Models\\RegisterDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-01T15:42:21.431Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
               "Title": "appsettings.json",
               "DocumentMoniker": "C:\\Users\\\u00D6zlem\\OneDrive\\Desktop\\UserAuthTask\\UserAuthBackend\\UserAuthBackend\\appsettings.json",
               "RelativeDocumentMoniker": "UserAuthBackend\\appsettings.json",
@@ -34,25 +85,24 @@
               "RelativeToolTip": "UserAuthBackend\\appsettings.json",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-06-23T18:38:29.052Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-06-23T18:38:29.052Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\Users\\\u00D6zlem\\OneDrive\\Desktop\\UserAuthTask\\UserAuthBackend\\UserAuthBackend\\Program.cs",
               "RelativeDocumentMoniker": "UserAuthBackend\\Program.cs",
               "ToolTip": "C:\\Users\\\u00D6zlem\\OneDrive\\Desktop\\UserAuthTask\\UserAuthBackend\\UserAuthBackend\\Program.cs",
               "RelativeToolTip": "UserAuthBackend\\Program.cs",
-              "ViewState": "AgIAAEQAAAAAAAAAAAAgwF8AAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAQwB0AAAAKAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-06-22T15:27:22.418Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 5,
               "Title": "appsettings.Development.json",
               "DocumentMoniker": "C:\\Users\\\u00D6zlem\\OneDrive\\Desktop\\UserAuthTask\\UserAuthBackend\\UserAuthBackend\\appsettings.Development.json",
               "RelativeDocumentMoniker": "UserAuthBackend\\appsettings.Development.json",
@@ -60,8 +110,7 @@
               "RelativeToolTip": "UserAuthBackend\\appsettings.Development.json",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-06-22T15:25:24.513Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-06-22T15:25:24.513Z"
             }
           ]
         }

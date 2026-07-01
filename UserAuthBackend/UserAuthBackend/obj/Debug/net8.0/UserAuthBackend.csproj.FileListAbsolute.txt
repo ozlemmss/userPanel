@@ -77,3 +77,4 @@ C:\Users\Özlem\OneDrive\Desktop\UserAuthTask\UserAuthBackend\UserAuthBackend\ob
 C:\Users\Özlem\OneDrive\Desktop\UserAuthTask\UserAuthBackend\UserAuthBackend\obj\Debug\net8.0\UserAuthBackend.pdb
 C:\Users\Özlem\OneDrive\Desktop\UserAuthTask\UserAuthBackend\UserAuthBackend\obj\Debug\net8.0\UserAuthBackend.genruntimeconfig.cache
 C:\Users\Özlem\OneDrive\Desktop\UserAuthTask\UserAuthBackend\UserAuthBackend\obj\Debug\net8.0\ref\UserAuthBackend.dll
+C:\Users\Özlem\OneDrive\Desktop\UserAuthTask\UserAuthBackend\UserAuthBackend\obj\Debug\net8.0\UserAuthBackend.sourcelink.json
